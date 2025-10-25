@@ -68,8 +68,13 @@ YetAnotherCalc is an Android calculator application built with Kotlin and Jetpac
 
 ### Project Structure
 - **Single Activity Architecture**: Uses `MainActivity` as the sole activity with Jetpack Compose for UI
+- **MVVM + Clean Architecture**: Separated into domain, presentation, and UI layers
+  - **Domain Layer**: Pure business logic (CalculatorEngine, models) - no Android dependencies
+  - **Presentation Layer**: ViewModel with StateFlow for reactive state management
+  - **UI Layer**: Composable functions for declarative UI
 - **Compose-first UI**: All UI components are built with Jetpack Compose, no XML layouts
 - **Material 3**: Uses Material Design 3 with dynamic color support (Android 12+)
+- **Responsive Design**: Adapts to portrait/landscape orientation with scroll support
 
 ### Technology Stack
 - **Language**: Kotlin 2.0.21
@@ -83,6 +88,8 @@ YetAnotherCalc is an Android calculator application built with Kotlin and Jetpac
 - `build.gradle.kts`: Root-level build configuration with plugin versions
 - `gradle/libs.versions.toml`: Centralized version catalog for all dependencies
 - `app/src/main/java/com/disah/yetanothercalc/MainActivity.kt`: Main entry point
+- `app/src/main/java/com/disah/yetanothercalc/domain/`: Business logic layer (CalculatorEngine, models)
+- `app/src/main/java/com/disah/yetanothercalc/presentation/`: UI layer (ViewModel, Composables)
 - `app/src/main/java/com/disah/yetanothercalc/ui/theme/`: Theme configuration (Color, Type, Theme)
 
 ### Theme System

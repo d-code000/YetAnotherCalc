@@ -18,6 +18,11 @@ class CalculatorEngine {
     }
 
     private fun enterNumber(state: CalculatorState, number: Int): CalculatorState {
+        // Если была ошибка, начинаем заново
+        if (state.error != null) {
+            return CalculatorState(number1 = number.toString())
+        }
+
         if (state.operation == null) {
             // Вводим первое число
             if (state.number1.length >= MAX_NUM_LENGTH) {
@@ -33,6 +38,11 @@ class CalculatorEngine {
     }
 
     private fun enterDecimal(state: CalculatorState): CalculatorState {
+        // Если была ошибка, начинаем заново
+        if (state.error != null) {
+            return CalculatorState(number1 = "0.")
+        }
+
         if (state.operation == null) {
             // Добавляем точку к первому числу
             if (state.number1.contains(".") || state.number1.isBlank()) {
@@ -78,16 +88,21 @@ class CalculatorEngine {
             return state
         }
 
+        // Проверка деления на ноль
+        if (state.operation == CalculatorOperation.DIVIDE && number2 == 0.0) {
+            return CalculatorState(
+                number1 = state.number1,
+                number2 = state.number2,
+                operation = state.operation,
+                error = "Деление на ноль!"
+            )
+        }
+
         val result = when (state.operation) {
             CalculatorOperation.ADD -> number1 + number2
             CalculatorOperation.SUBTRACT -> number1 - number2
             CalculatorOperation.MULTIPLY -> number1 * number2
-            CalculatorOperation.DIVIDE -> {
-                if (number2 == 0.0) {
-                    return state
-                }
-                number1 / number2
-            }
+            CalculatorOperation.DIVIDE -> number1 / number2
         }
 
         return CalculatorState(
