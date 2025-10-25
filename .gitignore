@@ -1,19 +1,67 @@
+# Built application files
+*.apk
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+
+# Gradle files
 *.iml
 .gradle
+.gradle/
+/build
+build/
+
+# Local configuration file (sdk path, etc)
 /local.properties
+local.properties
+
+# Android Studio / IntelliJ IDEA
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
+.idea
+*.ipr
+*.iws
+
+# Keystore files
+*.jks
+*.keystore
+
+# External native build folder
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+.cxx/
+
+# Android Profiling
+*.hprof
+
+# OS-specific files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+
+# Log Files
+*.log
+
+# Backup files
+*~
+*.swp
 
 ### IDE ###
-.idea
 .vs
