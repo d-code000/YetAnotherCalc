@@ -18,7 +18,8 @@ fun CalculatorButton(
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.primary,
     textColor: Color = MaterialTheme.colorScheme.onPrimary,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    isLandscape: Boolean = false
 ) {
     Button(
         onClick = onClick,
@@ -27,11 +28,11 @@ fun CalculatorButton(
             containerColor = color,
             contentColor = textColor
         ),
-        modifier = modifier.aspectRatio(1f)
+        modifier = if (isLandscape) modifier else modifier.aspectRatio(1f)
     ) {
         Text(
             text = symbol,
-            fontSize = 28.sp
+            fontSize = if (isLandscape) 20.sp else 28.sp
         )
     }
 }

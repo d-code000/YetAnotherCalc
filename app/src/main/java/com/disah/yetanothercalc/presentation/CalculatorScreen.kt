@@ -3,16 +3,13 @@ package com.disah.yetanothercalc.presentation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,176 +33,187 @@ fun CalculatorScreen(
 ) {
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.screenWidthDp > configuration.screenHeightDp
-    val scrollState = rememberScrollState()
 
-    BoxWithConstraints(
+    Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .padding(if (isLandscape) 8.dp else 16.dp),
+        verticalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
     ) {
-        Column(
+        // Дисплей калькулятора
+        Box(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
                 .then(
-                    if (isLandscape) Modifier.verticalScroll(scrollState)
-                    else Modifier
+                    if (isLandscape) {
+                        Modifier.height(60.dp)
+                    } else {
+                        Modifier.weight(1f)
+                    }
                 )
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            // Дисплей калькулятора
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (isLandscape) {
-                            Modifier.height(80.dp)
-                        } else {
-                            Modifier.weight(1f)
-                        }
-                    )
                 .background(
                     color = MaterialTheme.colorScheme.surfaceVariant,
                     shape = MaterialTheme.shapes.medium
                 )
-                .padding(horizontal = 16.dp, vertical = 32.dp),
+                .padding(
+                    horizontal = if (isLandscape) 8.dp else 16.dp,
+                    vertical = if (isLandscape) 8.dp else 32.dp
+                ),
             contentAlignment = Alignment.BottomEnd
         ) {
             Text(
                 text = getDisplayText(state),
-                fontSize = 48.sp,
+                fontSize = if (isLandscape) 32.sp else 48.sp,
                 fontWeight = FontWeight.Light,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.End,
                 maxLines = 2,
-                lineHeight = 56.sp
+                lineHeight = if (isLandscape) 40.sp else 56.sp
             )
         }
 
-        // Строка 1: CE, C, ÷
+        // Строка 1: Spacer, CE, C, ÷
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
         ) {
+            Spacer(modifier = Modifier.weight(1f))
             CalculatorButton(
                 symbol = "CE",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.errorContainer,
                 textColor = MaterialTheme.colorScheme.onErrorContainer,
-                onClick = { onAction(CalculatorAction.Clear) }
+                onClick = { onAction(CalculatorAction.Clear) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "C",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.errorContainer,
                 textColor = MaterialTheme.colorScheme.onErrorContainer,
-                onClick = { onAction(CalculatorAction.Delete) }
+                onClick = { onAction(CalculatorAction.Delete) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "÷",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.secondary,
                 textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) }
+                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
+                isLandscape = isLandscape
             )
         }
 
         // Строка 2: 7, 8, 9, ×
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
         ) {
             CalculatorButton(
                 symbol = "7",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(7)) }
+                onClick = { onAction(CalculatorAction.Number(7)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "8",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(8)) }
+                onClick = { onAction(CalculatorAction.Number(8)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "9",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(9)) }
+                onClick = { onAction(CalculatorAction.Number(9)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "×",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.secondary,
                 textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) }
+                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
+                isLandscape = isLandscape
             )
         }
 
         // Строка 3: 4, 5, 6, -
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
         ) {
             CalculatorButton(
                 symbol = "4",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(4)) }
+                onClick = { onAction(CalculatorAction.Number(4)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "5",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(5)) }
+                onClick = { onAction(CalculatorAction.Number(5)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "6",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(6)) }
+                onClick = { onAction(CalculatorAction.Number(6)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "-",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.secondary,
                 textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) }
+                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
+                isLandscape = isLandscape
             )
         }
 
         // Строка 4: 1, 2, 3, +
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
         ) {
             CalculatorButton(
                 symbol = "1",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(1)) }
+                onClick = { onAction(CalculatorAction.Number(1)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "2",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(2)) }
+                onClick = { onAction(CalculatorAction.Number(2)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "3",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(3)) }
+                onClick = { onAction(CalculatorAction.Number(3)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "+",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.secondary,
                 textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) }
+                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
+                isLandscape = isLandscape
             )
         }
 
         // Строка 5: 0, 00, ., =
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
         ) {
             CalculatorButton(
                 symbol = "0",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(0)) }
+                onClick = { onAction(CalculatorAction.Number(0)) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "00",
@@ -213,21 +221,23 @@ fun CalculatorScreen(
                 onClick = {
                     onAction(CalculatorAction.Number(0))
                     onAction(CalculatorAction.Number(0))
-                }
+                },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = ".",
                 modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Decimal) }
+                onClick = { onAction(CalculatorAction.Decimal) },
+                isLandscape = isLandscape
             )
             CalculatorButton(
                 symbol = "=",
                 modifier = Modifier.weight(1f),
                 color = MaterialTheme.colorScheme.tertiary,
                 textColor = MaterialTheme.colorScheme.onTertiary,
-                onClick = { onAction(CalculatorAction.Calculate) }
+                onClick = { onAction(CalculatorAction.Calculate) },
+                isLandscape = isLandscape
             )
-        }
         }
     }
 }
