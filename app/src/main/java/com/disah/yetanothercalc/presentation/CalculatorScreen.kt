@@ -73,171 +73,316 @@ fun CalculatorScreen(
             )
         }
 
-        // Строка 1: Spacer, CE, C, ÷
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
-        ) {
-            Spacer(modifier = Modifier.weight(1f))
-            CalculatorButton(
-                symbol = "CE",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.errorContainer,
-                textColor = MaterialTheme.colorScheme.onErrorContainer,
-                onClick = { onAction(CalculatorAction.Clear) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "C",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.errorContainer,
-                textColor = MaterialTheme.colorScheme.onErrorContainer,
-                onClick = { onAction(CalculatorAction.Delete) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "÷",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.secondary,
-                textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
-                isLandscape = isLandscape
-            )
-        }
+        if (isLandscape) {
+            // LANDSCAPE: 3 ряда
 
-        // Строка 2: 7, 8, 9, ×
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
-        ) {
-            CalculatorButton(
-                symbol = "7",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(7)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "8",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(8)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "9",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(9)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "×",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.secondary,
-                textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
-                isLandscape = isLandscape
-            )
-        }
+            // Ряд 1: 7, 8, 9, CE, C, ÷, ×
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "7",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(7)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "8",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(8)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "9",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(9)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "CE",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                    onClick = { onAction(CalculatorAction.Clear) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "C",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                    onClick = { onAction(CalculatorAction.Delete) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "÷",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "×",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
+                    isLandscape = true
+                )
+            }
 
-        // Строка 3: 4, 5, 6, -
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
-        ) {
-            CalculatorButton(
-                symbol = "4",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(4)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "5",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(5)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "6",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(6)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "-",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.secondary,
-                textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
-                isLandscape = isLandscape
-            )
-        }
+            // Ряд 2: 4, 5, 6, 0, -, +
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "4",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(4)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "5",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(5)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "6",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(6)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "0",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(0)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "-",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "+",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
+                    isLandscape = true
+                )
+            }
 
-        // Строка 4: 1, 2, 3, +
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
-        ) {
-            CalculatorButton(
-                symbol = "1",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(1)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "2",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(2)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "3",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(3)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "+",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.secondary,
-                textColor = MaterialTheme.colorScheme.onSecondary,
-                onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
-                isLandscape = isLandscape
-            )
-        }
+            // Ряд 3: 1, 2, 3, 00, ., =
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "1",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(1)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "2",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(2)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "3",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(3)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "00",
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        onAction(CalculatorAction.Number(0))
+                        onAction(CalculatorAction.Number(0))
+                    },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = ".",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Decimal) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "=",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.tertiary,
+                    textColor = MaterialTheme.colorScheme.onTertiary,
+                    onClick = { onAction(CalculatorAction.Calculate) },
+                    isLandscape = true
+                )
+            }
+        } else {
+            // PORTRAIT: 5 рядов
 
-        // Строка 5: 0, 00, ., =
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
-        ) {
-            CalculatorButton(
-                symbol = "0",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Number(0)) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "00",
-                modifier = Modifier.weight(1f),
-                onClick = {
-                    onAction(CalculatorAction.Number(0))
-                    onAction(CalculatorAction.Number(0))
-                },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = ".",
-                modifier = Modifier.weight(1f),
-                onClick = { onAction(CalculatorAction.Decimal) },
-                isLandscape = isLandscape
-            )
-            CalculatorButton(
-                symbol = "=",
-                modifier = Modifier.weight(1f),
-                color = MaterialTheme.colorScheme.tertiary,
-                textColor = MaterialTheme.colorScheme.onTertiary,
-                onClick = { onAction(CalculatorAction.Calculate) },
-                isLandscape = isLandscape
-            )
+            // Строка 1: Spacer, CE, C, ÷
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Spacer(modifier = Modifier.weight(1f))
+                CalculatorButton(
+                    symbol = "CE",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                    onClick = { onAction(CalculatorAction.Clear) }
+                )
+                CalculatorButton(
+                    symbol = "C",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.errorContainer,
+                    textColor = MaterialTheme.colorScheme.onErrorContainer,
+                    onClick = { onAction(CalculatorAction.Delete) }
+                )
+                CalculatorButton(
+                    symbol = "÷",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) }
+                )
+            }
+
+            // Строка 2: 7, 8, 9, ×
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "7",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(7)) }
+                )
+                CalculatorButton(
+                    symbol = "8",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(8)) }
+                )
+                CalculatorButton(
+                    symbol = "9",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(9)) }
+                )
+                CalculatorButton(
+                    symbol = "×",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) }
+                )
+            }
+
+            // Строка 3: 4, 5, 6, -
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "4",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(4)) }
+                )
+                CalculatorButton(
+                    symbol = "5",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(5)) }
+                )
+                CalculatorButton(
+                    symbol = "6",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(6)) }
+                )
+                CalculatorButton(
+                    symbol = "-",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) }
+                )
+            }
+
+            // Строка 4: 1, 2, 3, +
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "1",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(1)) }
+                )
+                CalculatorButton(
+                    symbol = "2",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(2)) }
+                )
+                CalculatorButton(
+                    symbol = "3",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(3)) }
+                )
+                CalculatorButton(
+                    symbol = "+",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) }
+                )
+            }
+
+            // Строка 5: 0, 00, ., =
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                CalculatorButton(
+                    symbol = "0",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Number(0)) }
+                )
+                CalculatorButton(
+                    symbol = "00",
+                    modifier = Modifier.weight(1f),
+                    onClick = {
+                        onAction(CalculatorAction.Number(0))
+                        onAction(CalculatorAction.Number(0))
+                    }
+                )
+                CalculatorButton(
+                    symbol = ".",
+                    modifier = Modifier.weight(1f),
+                    onClick = { onAction(CalculatorAction.Decimal) }
+                )
+                CalculatorButton(
+                    symbol = "=",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.tertiary,
+                    textColor = MaterialTheme.colorScheme.onTertiary,
+                    onClick = { onAction(CalculatorAction.Calculate) }
+                )
+            }
         }
     }
 }
