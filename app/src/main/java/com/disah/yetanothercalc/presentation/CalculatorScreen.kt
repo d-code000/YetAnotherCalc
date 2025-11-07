@@ -74,9 +74,9 @@ fun CalculatorScreen(
         }
 
         if (isLandscape) {
-            // LANDSCAPE: 3 ряда
+            // LANDSCAPE: 3 ряда по 6 кнопок
 
-            // Ряд 1: 7, 8, 9, CE, C, ÷, ×
+            // Ряд 1: 7, 8, 9, CE, C, =
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -118,24 +118,16 @@ fun CalculatorScreen(
                     isLandscape = true
                 )
                 CalculatorButton(
-                    symbol = "÷",
+                    symbol = "=",
                     modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.secondary,
-                    textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "×",
-                    modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.secondary,
-                    textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
+                    color = MaterialTheme.colorScheme.tertiary,
+                    textColor = MaterialTheme.colorScheme.onTertiary,
+                    onClick = { onAction(CalculatorAction.Calculate) },
                     isLandscape = true
                 )
             }
 
-            // Ряд 2: 4, 5, 6, 0, -, +
+            // Ряд 2: 4, 5, 6, 0, ÷, ×
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -167,24 +159,24 @@ fun CalculatorScreen(
                     isLandscape = true
                 )
                 CalculatorButton(
-                    symbol = "-",
+                    symbol = "÷",
                     modifier = Modifier.weight(1f),
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
                     isLandscape = true
                 )
                 CalculatorButton(
-                    symbol = "+",
+                    symbol = "×",
                     modifier = Modifier.weight(1f),
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
                     isLandscape = true
                 )
             }
 
-            // Ряд 3: 1, 2, 3, 00, ., =
+            // Ряд 3: 1, 2, 3, ., -, +
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -210,26 +202,25 @@ fun CalculatorScreen(
                     isLandscape = true
                 )
                 CalculatorButton(
-                    symbol = "00",
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        onAction(CalculatorAction.Number(0))
-                        onAction(CalculatorAction.Number(0))
-                    },
-                    isLandscape = true
-                )
-                CalculatorButton(
                     symbol = ".",
                     modifier = Modifier.weight(1f),
                     onClick = { onAction(CalculatorAction.Decimal) },
                     isLandscape = true
                 )
                 CalculatorButton(
-                    symbol = "=",
+                    symbol = "-",
                     modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.tertiary,
-                    textColor = MaterialTheme.colorScheme.onTertiary,
-                    onClick = { onAction(CalculatorAction.Calculate) },
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "+",
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
                     isLandscape = true
                 )
             }
