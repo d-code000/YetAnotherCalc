@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -76,7 +77,7 @@ fun CalculatorScreen(
         if (isLandscape) {
             // LANDSCAPE: 3 ряда по 6 кнопок
 
-            // Ряд 1: 7, 8, 9, CE, C, =
+            // Ряд 1: 7, 8, 9, =, CE, C
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -85,25 +86,43 @@ fun CalculatorScreen(
             ) {
                 CalculatorButton(
                     symbol = "7",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(7)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "8",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(8)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "9",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(9)) },
                     isLandscape = true
                 )
                 CalculatorButton(
+                    symbol = "=",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    color = MaterialTheme.colorScheme.tertiary,
+                    textColor = MaterialTheme.colorScheme.onTertiary,
+                    onClick = { onAction(CalculatorAction.Calculate) },
+                    isLandscape = true
+                )
+                CalculatorButton(
                     symbol = "CE",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     color = MaterialTheme.colorScheme.errorContainer,
                     textColor = MaterialTheme.colorScheme.onErrorContainer,
                     onClick = { onAction(CalculatorAction.Clear) },
@@ -111,18 +130,12 @@ fun CalculatorScreen(
                 )
                 CalculatorButton(
                     symbol = "C",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     color = MaterialTheme.colorScheme.errorContainer,
                     textColor = MaterialTheme.colorScheme.onErrorContainer,
                     onClick = { onAction(CalculatorAction.Delete) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "=",
-                    modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.tertiary,
-                    textColor = MaterialTheme.colorScheme.onTertiary,
-                    onClick = { onAction(CalculatorAction.Calculate) },
                     isLandscape = true
                 )
             }
@@ -136,31 +149,41 @@ fun CalculatorScreen(
             ) {
                 CalculatorButton(
                     symbol = "4",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(4)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "5",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(5)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "6",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(6)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "0",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(0)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "÷",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
                     onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
@@ -168,7 +191,9 @@ fun CalculatorScreen(
                 )
                 CalculatorButton(
                     symbol = "×",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
                     onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
@@ -185,31 +210,41 @@ fun CalculatorScreen(
             ) {
                 CalculatorButton(
                     symbol = "1",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(1)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "2",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(2)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "3",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(3)) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = ".",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Decimal) },
                     isLandscape = true
                 )
                 CalculatorButton(
                     symbol = "-",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
                     onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
@@ -217,7 +252,9 @@ fun CalculatorScreen(
                 )
                 CalculatorButton(
                     symbol = "+",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
                     color = MaterialTheme.colorScheme.secondary,
                     textColor = MaterialTheme.colorScheme.onSecondary,
                     onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
