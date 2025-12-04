@@ -120,7 +120,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(7)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "PQRS"
                 )
                 CalculatorButton(
                     symbol = "8",
@@ -128,7 +129,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(8)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "TUV"
                 )
                 CalculatorButton(
                     symbol = "9",
@@ -136,7 +138,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(9)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "WXYZ"
                 )
             }
 
@@ -173,7 +176,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(0)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "+"
                 )
                 CalculatorButton(
                     symbol = "4",
@@ -181,7 +185,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(4)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "GHI"
                 )
                 CalculatorButton(
                     symbol = "5",
@@ -189,7 +194,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(5)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "JKL"
                 )
                 CalculatorButton(
                     symbol = "6",
@@ -197,7 +203,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(6)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "MNO"
                 )
             }
 
@@ -242,7 +249,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(1)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = ""
                 )
                 CalculatorButton(
                     symbol = "2",
@@ -250,7 +258,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(2)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "ABC"
                 )
                 CalculatorButton(
                     symbol = "3",
@@ -258,7 +267,8 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(3)) },
-                    isLandscape = true
+                    isLandscape = true,
+                    subtitle = "DEF"
                 )
             }
         } else {
@@ -301,17 +311,20 @@ fun CalculatorScreen(
                 CalculatorButton(
                     symbol = "7",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(7)) }
+                    onClick = { onAction(CalculatorAction.Number(7)) },
+                    subtitle = "PQRS"
                 )
                 CalculatorButton(
                     symbol = "8",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(8)) }
+                    onClick = { onAction(CalculatorAction.Number(8)) },
+                    subtitle = "TUV"
                 )
                 CalculatorButton(
                     symbol = "9",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(9)) }
+                    onClick = { onAction(CalculatorAction.Number(9)) },
+                    subtitle = "WXYZ"
                 )
                 CalculatorButton(
                     symbol = "×",
@@ -330,17 +343,20 @@ fun CalculatorScreen(
                 CalculatorButton(
                     symbol = "4",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(4)) }
+                    onClick = { onAction(CalculatorAction.Number(4)) },
+                    subtitle = "GHI"
                 )
                 CalculatorButton(
                     symbol = "5",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(5)) }
+                    onClick = { onAction(CalculatorAction.Number(5)) },
+                    subtitle = "JKL"
                 )
                 CalculatorButton(
                     symbol = "6",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(6)) }
+                    onClick = { onAction(CalculatorAction.Number(6)) },
+                    subtitle = "MNO"
                 )
                 CalculatorButton(
                     symbol = "-",
@@ -359,17 +375,20 @@ fun CalculatorScreen(
                 CalculatorButton(
                     symbol = "1",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(1)) }
+                    onClick = { onAction(CalculatorAction.Number(1)) },
+                    subtitle = ""
                 )
                 CalculatorButton(
                     symbol = "2",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(2)) }
+                    onClick = { onAction(CalculatorAction.Number(2)) },
+                    subtitle = "ABC"
                 )
                 CalculatorButton(
                     symbol = "3",
                     modifier = Modifier.weight(1f),
-                    onClick = { onAction(CalculatorAction.Number(3)) }
+                    onClick = { onAction(CalculatorAction.Number(3)) },
+                    subtitle = "DEF"
                 )
                 CalculatorButton(
                     symbol = "+",
@@ -388,7 +407,8 @@ fun CalculatorScreen(
                 CalculatorButton(
                     symbol = "0",
                     modifier = Modifier.weight(2f),
-                    onClick = { onAction(CalculatorAction.Number(0)) }
+                    onClick = { onAction(CalculatorAction.Number(0)) },
+                    subtitle = "+"
                 )
                 CalculatorButton(
                     symbol = ".",
