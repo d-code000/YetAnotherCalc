@@ -77,37 +77,13 @@ fun CalculatorScreen(
         if (isLandscape) {
             // LANDSCAPE: 3 ряда по 6 кнопок
 
-            // Ряд 1: 7, 8, 9, =, CE, C
+            // Ряд 1: =, CE, C, 7, 8, 9
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                CalculatorButton(
-                    symbol = "7",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    onClick = { onAction(CalculatorAction.Number(7)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "8",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    onClick = { onAction(CalculatorAction.Number(8)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "9",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    onClick = { onAction(CalculatorAction.Number(9)) },
-                    isLandscape = true
-                )
                 CalculatorButton(
                     symbol = "=",
                     modifier = Modifier
@@ -138,15 +114,67 @@ fun CalculatorScreen(
                     onClick = { onAction(CalculatorAction.Delete) },
                     isLandscape = true
                 )
+                CalculatorButton(
+                    symbol = "7",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { onAction(CalculatorAction.Number(7)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "8",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { onAction(CalculatorAction.Number(8)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "9",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { onAction(CalculatorAction.Number(9)) },
+                    isLandscape = true
+                )
             }
 
-            // Ряд 2: 4, 5, 6, 0, ÷, ×
+            // Ряд 2: ÷, ×, 0, 4, 5, 6
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                CalculatorButton(
+                    symbol = "÷",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "×",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "0",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { onAction(CalculatorAction.Number(0)) },
+                    isLandscape = true
+                )
                 CalculatorButton(
                     symbol = "4",
                     modifier = Modifier
@@ -171,43 +199,43 @@ fun CalculatorScreen(
                     onClick = { onAction(CalculatorAction.Number(6)) },
                     isLandscape = true
                 )
-                CalculatorButton(
-                    symbol = "0",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    onClick = { onAction(CalculatorAction.Number(0)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "÷",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    color = MaterialTheme.colorScheme.secondary,
-                    textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.DIVIDE)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "×",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    color = MaterialTheme.colorScheme.secondary,
-                    textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.MULTIPLY)) },
-                    isLandscape = true
-                )
             }
 
-            // Ряд 3: 1, 2, 3, ., -, +
+            // Ряд 3: -, +, ., 1, 2, 3
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
+                CalculatorButton(
+                    symbol = "-",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = "+",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    color = MaterialTheme.colorScheme.secondary,
+                    textColor = MaterialTheme.colorScheme.onSecondary,
+                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
+                    isLandscape = true
+                )
+                CalculatorButton(
+                    symbol = ".",
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    onClick = { onAction(CalculatorAction.Decimal) },
+                    isLandscape = true
+                )
                 CalculatorButton(
                     symbol = "1",
                     modifier = Modifier
@@ -230,34 +258,6 @@ fun CalculatorScreen(
                         .weight(1f)
                         .fillMaxHeight(),
                     onClick = { onAction(CalculatorAction.Number(3)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = ".",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    onClick = { onAction(CalculatorAction.Decimal) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "-",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    color = MaterialTheme.colorScheme.secondary,
-                    textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.SUBTRACT)) },
-                    isLandscape = true
-                )
-                CalculatorButton(
-                    symbol = "+",
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    color = MaterialTheme.colorScheme.secondary,
-                    textColor = MaterialTheme.colorScheme.onSecondary,
-                    onClick = { onAction(CalculatorAction.Operation(CalculatorOperation.ADD)) },
                     isLandscape = true
                 )
             }
@@ -380,23 +380,15 @@ fun CalculatorScreen(
                 )
             }
 
-            // Строка 5: 0, 00, ., =
+            // Строка 5: 0, ., =
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 CalculatorButton(
                     symbol = "0",
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(2f),
                     onClick = { onAction(CalculatorAction.Number(0)) }
-                )
-                CalculatorButton(
-                    symbol = "00",
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        onAction(CalculatorAction.Number(0))
-                        onAction(CalculatorAction.Number(0))
-                    }
                 )
                 CalculatorButton(
                     symbol = ".",
