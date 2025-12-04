@@ -94,7 +94,7 @@ class CalculatorEngine {
                 number1 = state.number1,
                 number2 = state.number2,
                 operation = state.operation,
-                error = "Математика.exe сломалась xD"
+                error = "Ы Ы Ы !!! АШЫПКА !!!"
             )
         }
 

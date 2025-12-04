@@ -40,7 +40,7 @@ fun CalculatorScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .padding(if (isLandscape) 8.dp else 16.dp),
-        verticalArrangement = Arrangement.spacedBy(if (isLandscape) 4.dp else 8.dp)
+        verticalArrangement = Arrangement.spacedBy(if (isLandscape) 6.dp else 12.dp)
     ) {
         // Дисплей калькулятора
         Box(
@@ -277,7 +277,7 @@ fun CalculatorScreen(
             // Строка 1: Spacer, CE, C, ÷
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Spacer(modifier = Modifier.weight(1f))
                 CalculatorButton(
@@ -306,7 +306,7 @@ fun CalculatorScreen(
             // Строка 2: 7, 8, 9, ×
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CalculatorButton(
                     symbol = "7",
@@ -338,7 +338,7 @@ fun CalculatorScreen(
             // Строка 3: 4, 5, 6, -
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CalculatorButton(
                     symbol = "4",
@@ -370,7 +370,7 @@ fun CalculatorScreen(
             // Строка 4: 1, 2, 3, +
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CalculatorButton(
                     symbol = "1",
@@ -402,7 +402,7 @@ fun CalculatorScreen(
             // Строка 5: 0, ., =
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 CalculatorButton(
                     symbol = "0",

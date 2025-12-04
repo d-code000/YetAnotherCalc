@@ -40,18 +40,21 @@ fun CalculatorButton(
             ) {
                 Text(
                     text = symbol,
-                    fontSize = if (isLandscape) 20.sp else 28.sp
+                    fontSize = if (isLandscape) 22.sp else 32.sp,
+                    letterSpacing = 4.sp
                 )
                 Text(
                     text = subtitle,
-                    fontSize = if (isLandscape) 8.sp else 10.sp,
-                    color = textColor.copy(alpha = 0.7f)
+                    fontSize = if (isLandscape) 7.sp else 9.sp,
+                    color = textColor.copy(alpha = 0.9f),
+                    letterSpacing = 3.sp
                 )
             }
         } else {
             Text(
                 text = symbol,
-                fontSize = if (isLandscape) 20.sp else 28.sp
+                fontSize = if (isLandscape) 22.sp else 32.sp,
+                letterSpacing = 3.sp
             )
         }
     }
