@@ -1,6 +1,7 @@
 package com.disah.yetanothercalc.presentation.components
 
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -23,7 +24,7 @@ fun CalculatorButton(
 ) {
     Button(
         onClick = onClick,
-        shape = RoundedCornerShape(12.dp),
+        shape = if (isLandscape) RoundedCornerShape(50) else CircleShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = color,
             contentColor = textColor
